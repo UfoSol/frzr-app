@@ -244,5 +244,5 @@ Tryb jest osobny dla każdej osoby (27.10).
 | 27.11 | Ilość produktu przy dodawaniu spoza zamrażarki: ten sam produkt z bazy raz jako 2 g, raz jako 4 g, z przeliczeniem wartości (gałąź `ilosc-produktu`). |
 | 27.11 | Przycisk „Ilość” na liście „Zjedzone”: zmiana ilości dodanego wpisu z przeliczeniem wartości (gałąź `ilosc-na-liscie`). |
 | 27.11 | Przycisk zmiany ilości na liście „Zjedzone” jako ikonka zamiast napisu (gałąź `ikona-ilosc`). |
-| 4.12 | Budowanie kanapek i pizzy w „Gotuję”: baza z zamrażarki plus dodatki i zestawy dodatków, wynik do dziennika albo do zamrażarki (gałąź `kanapki-pizza`, jeszcze nie w `main`). |
+| 4.12 | Budowanie kanapek i pizzy w „Gotuję”: baza z zamrażarki plus dodatki i zestawy dodatków, wynik do dziennika albo do zamrażarki (gałąź `kanapki-pizza`). |
 | 13.11 | Usuwanie z zamrażarki elementów widocznych tylko u jednej osoby (zawieszone resztki dzielonych pudełek). Przycisk przeniesiony z karty do okna „Edytuj”. |
