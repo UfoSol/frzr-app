@@ -2589,6 +2589,7 @@ function pasteTable(text, per100) {
   text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach((line, i) => {
     if (/^[\s|:+=-]+$/.test(line)) return; /* kreski pod nagłówkiem tabeli markdown */
     let c = split(line);
+    if (c && !head && KCAL_RE.test(c[0])) c = null; /* kcal już w pierwszej komórce („składniki 159 kcal | 9,3 g | 0,4 g”): to nazwa, kcal, białko, błonnik, nie kolumny */
     if (!c) { /* wiersz bez kolumn: „nazwa 60 g 66 kcal 10,8 g 0 g” albo same „159 kcal 9,3 g 0,4 g” (bez gramów to sumy) */
       const x = parseFree(line); if (x.k === undefined) { skipped.push(line); return; }
       const gm = (x.name || "").match(/(\d+(?:[.,]\d+)?)\s*g\b/i), g = gm ? num(gm[1]) : 0, nm = (x.name || "").replace(gm ? gm[0] : "", "").replace(/\s+/g, " ").trim().replace(/^[\s,;:|-]+|[\s,;:|-]+$/g, "") || "Dodatek";
