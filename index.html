@@ -380,9 +380,9 @@ details.wg-more summary{cursor:pointer;font-size:13px;color:var(--muted);font-we
 
   <!-- ZAMRAŻARKA -->
   <section class="panel" id="tab-zamrazarka" hidden>
-    <div class="card">
-      <h3>Dodaj do zamrażarki</h3>
-      <div class="row">
+    <details class="card fold" id="fa-box">
+      <summary><h3>Dodaj do zamrażarki</h3></summary>
+      <div class="row" style="margin-top:10px">
         <label style="flex:2;min-width:220px">Nazwa i sumy albo składniki do policzenia<textarea id="fa-name" style="min-height:70px" placeholder="dorsz z bulgurem 1635 kcal, 106,5 g białka, 38 g błonnika&#10;albo: pizza Baza: 42 g mąki, 1 g oliwy… Wersja 1: … Wersja 2: …"></textarea></label>
         <label>Wartości dla<select id="fa-scope"><option value="pot">całego garnka</option><option value="box">jednego pudełka</option><option value="mine">mojej porcji</option></select></label>
       </div>
@@ -402,7 +402,7 @@ details.wg-more summary{cursor:pointer;font-size:13px;color:var(--muted);font-we
       </div>
       <div class="msg" id="fa-msg" hidden></div>
       <div id="fa-preview"></div>
-    </div>
+    </details>
     <input type="search" id="fz-search" placeholder="Szukaj w zamrażarce i historii" autocomplete="off" aria-label="Szukaj">
     <div>
       <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
@@ -4262,6 +4262,7 @@ $("#demo-bar").hidden = !DEMO;
 $("#demo-exit").href = location.href.split(/[?#]/)[0];
 if (DEMO) { $("#demo-link").hidden = true; document.title = T("FRZR: przykład", "FRZR: example"); }
 fillSettings(); renderCook(); render(); m02sUi();
+$("#fa-box").open = !S.meals.length; /* formularz dodawania jest zwinięty, gdy zamrażarka ma już posiłki (na starcie pudełka są ważniejsze) */
 /* angielski w przykładzie (?demo&lang=en): wszystko, co pojawia się na ekranie, tłumaczy słownik z #en-dict (dokładne frazy, wzorce z {} i, w ostateczności, fragmenty).
    Dane przykładu są od razu po angielsku, a aplikacja bez ?lang=en w ogóle tego nie uruchamia. */
 function initEnglish() {
