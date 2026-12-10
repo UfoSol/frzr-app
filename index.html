@@ -679,8 +679,9 @@ details.wg-more summary{cursor:pointer;font-size:13px;color:var(--muted);font-we
       <p class="muted" style="margin:6px 0 0">Wartości, które Gemini raz policzył, zapisują się w przeglądarce i następnym razem nie trzeba o nie pytać. Czyszczenie usuwa je wszystkie naraz, wbudowana baza i Twoje przepisy zostają.</p>
       <div class="msg" id="cache-msg" hidden></div>
     </div>
-    <div class="card">
-      <h3>Drukarka etykiet</h3>
+    <details class="card fold" id="pr-box">
+      <summary><h3>Drukarka etykiet</h3></summary>
+      <div style="height:8px"></div>
       <p class="muted" style="margin:0 0 8px">Etykiety można drukować przez okno przeglądarki albo bezpośrednio na Phomemo M02S przez Bluetooth (Chrome lub Edge na komputerze z Windowsem). Najpierw sparuj drukarkę w ustawieniach Bluetooth Windowsa.</p>
       <div class="row" style="align-items:flex-end">
         <label>Etykiety drukuj przez<select id="pr-mode"><option value="browser">okno przeglądarki</option><option value="m02s">Phomemo M02S (Bluetooth)</option></select></label>
@@ -699,7 +700,7 @@ details.wg-more summary{cursor:pointer;font-size:13px;color:var(--muted);font-we
       <p class="muted" style="margin:6px 0 0">Odstępy są przybliżone (ok. 12 punktów na milimetr). Puste miejsce na etykiecie jest przycinane, a tu ustawiasz, ile papieru zostaje przed i po niej. Papier musi wyjechać poza krawędź do odrywania, więc odstęp po etykiecie nie powinien być za mały. Tryb „po każdej czekaj na kliknięcie” pozwala odrywać etykiety jedna po drugiej. Tempo wysyłania dotyczy tylko długich etykiet (np. przypraw): jeśli na wydruku są paski w trakcie tekstu, zwiększ tempo, a jeśli brakuje końca etykiety, zmniejsz.</p>
       <p class="muted" id="pr-state" style="margin:8px 0 0"></p>
       <p class="muted" style="margin:6px 0 0">W oknie wyboru portu wskaż port wychodzący drukarki, np. „M02S 'JL_SPP' (COM4)”, a nie przychodzący (COM3). Numer COM jest inny na każdym komputerze. Zamknij inne programy, które używają drukarki. Próbną etykietę zeskanuj skanerem FRZR: komunikat „Tego kodu nie ma w bazie” oznacza, że kod QR się czyta.</p>
-    </div>
+    </details>
     <div class="card">
       <h3>Kopia danych</h3>
       <p class="muted" style="margin:0 0 8px">Dane są zapisane w tej przeglądarce na tym komputerze. Plik kopii warto zrobić raz w tygodniu i przy przenosinach na serwer.</p>
@@ -4028,10 +4029,11 @@ function wgSummary() {
   </div>`;
   const got = st.badges.filter(b => b.got).length;
   const order = [...st.badges].sort((a, b) => (b.got - a.got));
-  const badges = `<h3 style="margin:18px 0 0">Odznaki <span class="pill">${got}/${st.badges.length}</span></h3><div class="badges">` +
-    order.map(b => `<div class="badge${b.got ? "" : " locked"}" title="${esc(b.desc)}">${isNew(b) ? `<span class="new">Nowa</span>` : ""}<span class="ic">${b.ic}</span><span><b>${esc(b.name)}</b><small>${b.got ? esc(b.desc) : esc(b.prog)}</small></span></div>`).join("") + `</div>`;
+  const badges = `<details class="fold" style="margin-top:18px" ontoggle="badgesOpen = this.open"${badgesOpen || order.some(isNew) ? " open" : ""}><summary><h3>Odznaki <span class="pill">${got}/${st.badges.length}</span></h3></summary><div class="badges" style="margin-top:10px">` +
+    order.map(b => `<div class="badge${b.got ? "" : " locked"}" title="${esc(b.desc)}">${isNew(b) ? `<span class="new">Nowa</span>` : ""}<span class="ic">${b.ic}</span><span><b>${esc(b.name)}</b><small>${b.got ? esc(b.desc) : esc(b.prog)}</small></span></div>`).join("") + `</div></details>`;
   return `<div class="wg-hero">${hero}</div>${tiles}${badges}`;
 }
+let badgesOpen = false; /* lista odznak jest zwinięta (chyba że jest nowa), a rozwinięcie przeżywa odświeżenie */
 function renderWeight() {
   const dates = Object.keys(S.weights).sort();
   const last = dates[dates.length - 1] || todayIso();
