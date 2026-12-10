@@ -175,6 +175,9 @@ Tryb jest osobny dla każdej osoby (27.10).
 - Strona nie skacze na boki: pasek przewijania zawsze zajmuje miejsce (`scrollbar-gutter: stable`), bo przełączenie Danie / Samą przyprawę zmienia wysokość i pasek pojawiał się i znikał. (15.11)
 - Na liście przepisów (Przepisy i wyniki „Z przepisu”) przyprawę oznacza tylko zielona wektorowa ikonka papryczki chilli z trzema kuleczkami pieprzu (przepis ją ma albo nie), bez nazwy przyprawy, bo ważne jest samo posiadanie. (15.11)
 - Tabela dni w Wadze pokazuje 45 dni, starsze pod przyciskiem „Pokaż starsze dni”. (14.11)
+- Tabela dni w Wadze mieści się na telefonie bez przewijania w bok: 7 kolumn (data, waga rano, śr. 7 dni, kcal, śr. 7 dni, białko, błonnik), przycisk × usuwania ważenia stoi przy dacie, a nie w osobnej kolumnie. (10.12)
+- Wykres wagi: po najechaniu albo dotknięciu kropki pojawia się podpowiedź z wagą, dniem tygodnia i średnią 7 dni (w przykładzie po angielsku dzień tygodnia z `LOC`). (10.12)
+- Odznaki wagi jest mało (ok. 12): kilogramowe tylko dla 1, 3, 5 i co 5 kg, plus połowa drogi, cel, utrzymanie 14 (i 30 przy zakresie) dni, tydzień ważenia, 100 pomiarów, tydzień w kaloriach, białkowy i błonnikowy tydzień. Usunięte: miesiąc ważenia, 50 pomiarów, miesiąc w kaloriach, kilogramy pośrednie (2, 4, 6…). Nie dodawać z powrotem bez prośby. (10.12)
 - Wykresy kalorii, białka i błonnika (30 dni) w zwijanej sekcji pod wykresem wagi (27.10):
   - jedna oś na wykres,
   - przerywana linia celu,
@@ -258,3 +261,4 @@ Tryb jest osobny dla każdej osoby (27.10).
 | 13.11 | Usuwanie z zamrażarki elementów widocznych tylko u jednej osoby (zawieszone resztki dzielonych pudełek). Przycisk przeniesiony z karty do okna „Edytuj”. |
 | 10.12 | Przegląd aplikacji pod kątem wygody: formularz dodawania do zamrażarki zwinięty, żeby pudełka były od razu widoczne (gałąź `ux-przeglad`). |
 | 10.12 | Przegląd aplikacji: zwinięte „Drukarka etykiet” i „Odznaki”, krótsze Ustawienia i Waga (gałąź `ux-przeglad`). |
+| 10.12 | Waga: tabela dni bez przewijania w bok, podpowiedź z wagą po najechaniu na kropkę wykresu, mniej odznak (gałąź `ux-przeglad`). |
