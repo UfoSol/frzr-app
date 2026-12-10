@@ -1213,8 +1213,12 @@ function renderToday() {
     ? inStock.map(m => `<option value="${m.id}">${esc(m.name)} (${waitingFor(m) ? `czeka ${r0(waitingFor(m) * 100)}% pudełka, ` : ""}${f1(m.stock)} szt., moja część ${myShare(m)}%: ${r0(myPart(m).k)} kcal)</option>`).join("")
     : `<option value="">Zamrażarka jest pusta</option>`;
   if (prevSel && inStock.some(m => m.id === prevSel)) $("#quick-meal").value = prevSel;
-  const sel = S.meals.find(x => x.id === $("#quick-meal").value); $("#quick-meal-share").value = sel ? myShare(sel) : 100;
+  /* „Moja część %” dostaje domyślną wartość tylko przy zmianie posiłku albo osoby; wpisane 100% zostaje po „Dodaj” i po każdym odświeżeniu,
+     bo wcześniej wracało do 50% i kolejne pudełko po cichu zjadało tylko połowę, a druga połowa czekała na drugą osobę */
+  const sel = S.meals.find(x => x.id === $("#quick-meal").value), key = sel ? sel.id + "|" + ACT() : "";
+  if (key !== quickShareKey) { $("#quick-meal-share").value = sel ? myShare(sel) : 100; quickShareKey = key; }
 }
+let quickShareKey = null;
 /* Dzielone pudełka: m.wait[u] to część otwartego pudełka, która czeka na osobę u.
    Jedzenie najpierw zabiera z m.wait[u], potem bierze nowe pudełko ze stanu i resztę odkłada drugiej osobie.
    Cofnięcie oddaje zjedzoną część do m.wait[u], a części obu osób, które razem tworzą pudełko, wracają na stan.
@@ -1267,7 +1271,7 @@ function uneat(e) { /* cofnięcie wpisu z zamrażarki */
     else { meal.wait = meal.wait || {}; meal.wait[u] = r2((meal.wait[u] || 0) + part); settleWait(meal); }
   }
 }
-$("#quick-meal").onchange = () => { const m = S.meals.find(x => x.id === $("#quick-meal").value); if (m) $("#quick-meal-share").value = myShare(m); };
+$("#quick-meal").onchange = () => { const m = S.meals.find(x => x.id === $("#quick-meal").value); if (m) { $("#quick-meal-share").value = myShare(m); quickShareKey = m.id + "|" + ACT(); } };
 $("#quick-meal-add").onclick = () => {
   const m = S.meals.find(x => x.id === $("#quick-meal").value); if (!m) return msg($("#quick-msg"), "W zamrażarce nie ma nic do dodania.", true);
   const n = num($("#quick-meal-n").value), sh = num($("#quick-meal-share").value);
