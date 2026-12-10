@@ -178,7 +178,7 @@ Tryb jest osobny dla każdej osoby (27.10).
 - Na liście przepisów (Przepisy i wyniki „Z przepisu”) przyprawę oznacza tylko zielona wektorowa ikonka papryczki chilli z trzema kuleczkami pieprzu (przepis ją ma albo nie), bez nazwy przyprawy, bo ważne jest samo posiadanie. (15.11)
 - Tabela dni w Wadze pokazuje 45 dni, starsze pod przyciskiem „Pokaż starsze dni”. (14.11)
 - Tabela dni w Wadze mieści się na telefonie bez przewijania w bok: 7 kolumn (data, waga rano, śr. 7 dni, kcal, śr. 7 dni, białko, błonnik), przycisk × usuwania ważenia stoi przy dacie, a nie w osobnej kolumnie. (10.12)
-- Wykres wagi: po najechaniu albo dotknięciu kropki pojawia się podpowiedź z wagą, dniem tygodnia i średnią 7 dni (w przykładzie po angielsku dzień tygodnia z `LOC`). (10.12)
+- Wykres wagi: po najechaniu albo dotknięciu kropki pojawia się podpowiedź z wagą, dniem tygodnia i średnią 7 dni (w przykładzie po angielsku dzień tygodnia z `LOC`). Po najechaniu kropka dostaje tylko małą, bladą otoczkę (promień 6, cienka obwódka), a nie duże kółko. (11.12)
 - Odznaki wagi jest mało (ok. 12): kilogramowe tylko dla 1, 3, 5 i co 5 kg, plus połowa drogi, cel, utrzymanie 14 (i 30 przy zakresie) dni, tydzień ważenia, 100 pomiarów, tydzień w kaloriach, białkowy i błonnikowy tydzień. Usunięte: miesiąc ważenia, 50 pomiarów, miesiąc w kaloriach, kilogramy pośrednie (2, 4, 6…). Nie dodawać z powrotem bez prośby. (10.12)
 - Wykresy kalorii, białka i błonnika (30 dni) w zwijanej sekcji pod wykresem wagi (27.10):
   - jedna oś na wykres,
@@ -269,3 +269,4 @@ Tryb jest osobny dla każdej osoby (27.10).
 | 10.12 | Rozszerzona wbudowana baza o przekąski, słodycze i dania z baru z danych właścicielki, bez dublowania istniejących (gałąź `baza-produktow-2`). |
 | 10.12 | Szukanie produktu po nazwie w Open Food Facts (przycisk „Szukaj w internecie”) zamiast zależności od wolnego Gemini (gałąź `off-szukaj`). |
 | 10.12 | Błąd: wpisane 100% w „Dodaj z zamrażarki” wracało do 50% po każdym dodaniu, więc u drugiej osoby zostawały połowy pudełek (gałąź `wait-100`). |
+| 11.12 | Wykres wagi: mniejsza otoczka wokół kropki po najechaniu (gałąź `wykres-otoczka`). |

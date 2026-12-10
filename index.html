@@ -206,7 +206,7 @@ svg text{fill:var(--muted);font:11px var(--body)}
 .nut-tip b{display:block;font-size:13px}
 #w-chart{position:relative}
 .wdot{fill:transparent;cursor:default}
-.wdot:hover{fill:var(--accent);fill-opacity:.25}
+.wdot:hover{fill:var(--accent);fill-opacity:.18;stroke:var(--accent);stroke-opacity:.55;stroke-width:1.2}
 .demo-bar{background:var(--frost);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;margin:0 0 12px}
 .demo-bar a{color:var(--accent);font-weight:700;white-space:nowrap}
 a.btn{display:inline-block;text-decoration:none;font:600 14px var(--body);border-radius:6px;padding:8px 14px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
@@ -4179,7 +4179,7 @@ function renderWeight() {
       ${pts.map(d => `<circle cx="${x(d)}" cy="${y(S.weights[d])}" r="3" fill="var(--muted)"/>`).join("")}
       ${avgPts.length > 1 ? `<polyline fill="none" stroke="var(--accent)" stroke-width="3" points="${avgPts.map(p => x(p[0]) + "," + y(p[1])).join(" ")}"/>` : ""}
       <text x="${L}" y="${H - 6}">${dm(pts[0])}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${dm(pts[pts.length - 1])}</text>
-      ${pts.map(d => `<circle class="wdot" cx="${x(d)}" cy="${y(S.weights[d])}" r="11" data-d="${d}"/>`).join("")}
+      ${pts.map(d => `<circle class="wdot" cx="${x(d)}" cy="${y(S.weights[d])}" r="6" data-d="${d}"/>`).join("")}
     </svg></div><p class="muted" style="margin:6px 0 0">Szara linia: pomiary. Zielona: średnia 7 dni (od 3 pomiarów w oknie). Najedź na kropkę albo ją dotknij, żeby zobaczyć wagę.</p>`;
     /* podpowiedź po najechaniu albo dotknięciu kropki: waga, dzień i średnia 7 dni */
     const box = $("#w-chart"), tip = document.createElement("div"); tip.className = "nut-tip"; tip.hidden = true; box.appendChild(tip);
