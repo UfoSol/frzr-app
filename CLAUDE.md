@@ -98,6 +98,7 @@ Tryb jest osobny dla każdej osoby (27.10).
 - Dzielone pudełko schodzi ze stanu raz, a reszta czeka na drugą osobę (`meal.wait[osoba]`). Usuwanie wpisów w dowolnej kolejności musi wracać do tego samego stanu. Części obu osób, które razem tworzą pudełko, wracają na stan. (26.10)
 - Najczęstszy podział pudełka to ustawienie przy dwóch osobach (`settings.split`: 30/70, 40/60, 50/50, 60/40, 70/30 albo całe pudełko, domyślnie 40/60). Przyciski części w „Gotuję” i w zamrażarce pokazują ten podział (dla aktywnej osoby), 50% i 100%, bez powtórzeń, więc przy 50/50 albo 100% są dwa przyciski zamiast trzech. Przy jednej osobie ustawienia nie widać, a przyciski to 50% i 100%. (15.11)
 - Przełączenie osoby czyści komunikaty i niedokończone wpisy poprzedniej. (24.10)
+- Pole „Moja część %” w „Dodaj z zamrażarki” na „Dziś” dostaje domyślną część (np. 50%) tylko przy zmianie posiłku albo osoby (`quickShareKey`). Wpisane 100% zostaje po „Dodaj” i po odświeżeniu ekranu. Wcześniej każde odświeżenie przywracało 50%, więc kolejne pudełko zjedzone „na 100%” zjadało tylko połowę, a druga połowa czekała na drugą osobę („Czeka na Ciebie: 150% otwartego pudełka”). (10.12)
 - Ze stanu schodzi najwyżej tyle pudełek, ile jest. Wpis w dzienniku pamięta, co naprawdę zeszło ze stanu, więc zjedzenie czegoś, czego nie ma, i cofnięcie takiego wpisu nie tworzy pudełek ani resztek. Brak na stanie jest opisany w komunikacie. (14.11)
 - Każdy element zamrażarki da się usunąć w oknie „Edytuj” (nie na karcie, żeby karty nie były zaśmiecone), z potwierdzeniem „Na pewno?”. Resztka czekająca tylko na jedną osobę (np. po pudełku, którego już nie ma) znika tylko u niej. Pełne pudełko schodzi ze stanu u obu osób. Posiłek zostaje w bazie, żeby dało się go ugotować ponownie. (13.11)
 
@@ -254,3 +255,4 @@ Tryb jest osobny dla każdej osoby (27.10).
 | 5.12 | Wklejanie tabeli: czytane także linie „nazwa kcal białko błonnik” i „nazwa 60 g 66 kcal …” bez kolumn, same sumy w kanapce jako dodatek (gałąź `wklej-sumy`). |
 | 5.12 | Wklejanie tabeli: linia „159 kcal⇥9,3 g⇥0,4 g” rozdzielona tabulatorami (kcal w pierwszej komórce) czytana jako sumy (gałąź `wklej-tab`). |
 | 13.11 | Usuwanie z zamrażarki elementów widocznych tylko u jednej osoby (zawieszone resztki dzielonych pudełek). Przycisk przeniesiony z karty do okna „Edytuj”. |
+| 10.12 | Błąd: wpisane 100% w „Dodaj z zamrażarki” wracało do 50% po każdym dodaniu, więc u drugiej osoby zostawały połowy pudełek (gałąź `wait-100`). |
